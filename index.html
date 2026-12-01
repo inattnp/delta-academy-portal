@@ -1,1 +1,548 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Academy 2026 – University Partner Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --delta-blue: #0087DC;
+      --delta-aqua: #64D7D7;
+      --delta-green: #B9EB5F;
+      --dark-text: #0f172a;
+      --muted-text: #475569;
+      --bg-light: #f4f8fb;
+      --white: #ffffff;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; background: var(--bg-light); color: var(--dark-text); }
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Delta Identity Header Frame (Matches Brand Guideline 1.1) */
+    .delta-frame {
+      position: relative;
+      background: var(--white);
+      border: 5px solid var(--delta-blue);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(0, 135, 220, 0.08);
+    }
+    .delta-frame::before {
+      content: '';
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; height: 5px;
+      background: linear-gradient(90deg, var(--delta-blue) 0% 52%, var(--delta-aqua) 52% 84%, var(--delta-green) 84% 100%);
+    }
+    .delta-frame::after {
+      content: '';
+      position: absolute;
+      top: -5px; right: -5px; bottom: -5px; width: 5px;
+      background: linear-gradient(180deg, var(--delta-green) 0% 22%, var(--delta-blue) 22% 100%);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e0f2fe;
+      color: var(--delta-blue);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted-text);
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--delta-blue);
+      color: var(--white);
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      color: var(--delta-blue);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 2.5vw, 16px);
+      color: var(--muted-text);
+      margin-top: 8px;
+      max-width: 820px;
+    }
+
+    /* Section Headings with Delta Tri-Color Accent */
+    .sec-title {
+      position: relative;
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 700;
+      color: var(--delta-blue);
+      padding-bottom: 10px;
+      margin: 28px 0 16px;
+    }
+    .sec-title::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0; width: 150px; height: 4px;
+      background: linear-gradient(90deg, var(--delta-blue) 0% 58%, var(--delta-aqua) 58% 82%, var(--delta-green) 82% 100%);
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .card.accent-blue { border-top: 4px solid var(--delta-blue); }
+    .card.accent-aqua { border-top: 4px solid var(--delta-aqua); }
+    .card.accent-green { border-top: 4px solid var(--delta-green); }
+
+    .step-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #e0f7f7;
+      color: #006680;
+    }
+    .card h3 { font-size: 17px; color: var(--delta-blue); margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted-text); }
+
+    /* Hardware & Criteria Tags */
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hw-tag {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: var(--delta-blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Reservation Schedule Slots */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .slot-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--white);
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+    .slot-card:hover:not(.booked) {
+      border-color: var(--delta-blue);
+      background: #f0f9ff;
+    }
+    .slot-card.selected {
+      border-color: var(--delta-blue);
+      background: #e0f2fe;
+      box-shadow: 0 0 0 3px rgba(0, 135, 220, 0.15);
+    }
+    .slot-card.booked {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .slot-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .status-open { background: #ecfccb; color: #3f6212; }
+    .status-booked { background: #fee2e2; color: #991b1b; }
+    .slot-date { font-size: 15px; font-weight: 700; color: var(--dark-text); }
+    .slot-note { font-size: 12px; color: var(--muted-text); margin-top: 4px; }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 600; color: var(--dark-text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--white);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--delta-blue);
+      box-shadow: 0 0 0 3px rgba(0, 135, 220, 0.12);
+    }
+
+    .btn-submit {
+      background: var(--delta-blue);
+      color: var(--white);
+      border: none;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: #006bb3; }
+
+    .success-box {
+      display: none;
+      background: #f0fdf4;
+      border: 2px solid var(--delta-green);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      color: #14532d;
+    }
+
+    .footer-bar {
+      height: 5px;
+      margin-top: 32px;
+      background: linear-gradient(90deg, var(--delta-blue) 0% 52%, var(--delta-aqua) 52% 84%, var(--delta-green) 84% 100%);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .delta-frame { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="delta-frame">
+    <div class="top-bar">
+      <div class="brand-badge">⚡ DELTA ELECTRONICS (THAILAND) | DELTA ACADEMY</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-th" onclick="setLang('th')">ภาษาไทย</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <h1 data-th="โครงการฝึกอบรมและแข่งขันนวัตกรรม Delta Academy 2026"
+        data-en="Delta Academy 2026: Industrial Automation Training & Competition">
+      โครงการฝึกอบรมและแข่งขันนวัตกรรม Delta Academy 2026
+    </h1>
+    <p class="hero-sub"
+       data-th="หลักสูตรยกระดับทักษะวิศวกรรมระบบอัตโนมัติ (Industrial Automation) และ Industry 4.0 สำหรับนักศึกษาระดับปริญญาตรี ชั้นปีที่ 3–4 พร้อมโอกาสชิงทุนการศึกษาและร่วมงานกับเดลต้า ประเทศไทย"
+       data-en="Hands-on Industrial Automation & Industry 4.0 training and innovation competition tailored for 3rd and 4th-year undergraduate engineering students, featuring senior-year scholarships and career pathways at Delta Thailand.">
+      หลักสูตรยกระดับทักษะวิศวกรรมระบบอัตโนมัติ (Industrial Automation) และ Industry 4.0 สำหรับนักศึกษาระดับปริญญาตรี ชั้นปีที่ 3–4 พร้อมโอกาสชิงทุนการศึกษาและร่วมงานกับเดลต้า ประเทศไทย
+    </p>
+  </div>
+
+  <!-- SECTION 1: PROGRAM ROADMAP -->
+  <h2 class="sec-title" data-th="1. โครงสร้างและขั้นตอนการดำเนินโครงการ" data-en="1. Program Roadmap & Structure">
+    1. โครงสร้างและขั้นตอนการดำเนินโครงการ
+  </h2>
+  <div class="grid-3">
+    <div class="card accent-blue">
+      <span class="step-pill" data-th="ระยะที่ 1 • 3 วัน" data-en="Phase 1 • 3 Days">ระยะที่ 1 • 3 วัน</span>
+      <h3 data-th="อบรมเชิงปฏิบัติการ (Hands-on Training)" data-en="Technical Hands-on Training">
+        อบรมเชิงปฏิบัติการ (Hands-on Training)
+      </h3>
+      <p data-th="เรียนรู้และลงมือปฏิบัติจริงกับอุปกรณ์อุตสาหกรรมของ Delta ทั้ง 4 ระบบหลัก นำโดยทีมวิศวกรผู้เชี่ยวชาญจาก IABG และทีม L&D"
+         data-en="Intensive practical workshops using real Delta industrial hardware led by IABG engineers and L&D specialists.">
+        เรียนรู้และลงมือปฏิบัติจริงกับอุปกรณ์อุตสาหกรรมของ Delta ทั้ง 4 ระบบหลัก นำโดยทีมวิศวกรผู้เชี่ยวชาญจาก IABG และทีม L&D
+      </p>
+      <div class="tag-wrap">
+        <span class="hw-tag">PLC</span>
+        <span class="hw-tag">HMI</span>
+        <span class="hw-tag">Servo Drive</span>
+        <span class="hw-tag">VFD Inverter</span>
+      </div>
+    </div>
+
+    <div class="card accent-aqua">
+      <span class="step-pill" data-th="ระยะที่ 2 • 2 สัปดาห์" data-en="Phase 2 • 2 Weeks">ระยะที่ 2 • 2 สัปดาห์</span>
+      <h3 data-th="พัฒนาแนวคิดโครงงาน (Project Incubation)" data-en="Project Incubation (Teams of 3)">
+        พัฒนาแนวคิดโครงงาน (Project Incubation)
+      </h3>
+      <p data-th="นักศึกษาจับกลุ่มทีมละ 3 คน (ภายในมหาวิทยาลัยเดียวกัน) เพื่อออกแบบโซลูชันแก้โจทย์อุตสาหกรรมจริงภายใต้ 3 ธีมหลัก: Energy Management, Industrial Automation หรือ Warehouse Management"
+         data-en="Student teams (3 members per team) design real-world factory solutions across 3 themes: Energy Management, Industrial Automation, or Warehouse Management.">
+        นักศึกษาจับกลุ่มทีมละ 3 คน (ภายในมหาวิทยาลัยเดียวกัน) เพื่อออกแบบโซลูชันแก้โจทย์อุตสาหกรรมจริงภายใต้ 3 ธีมหลัก: Energy Management, Industrial Automation หรือ Warehouse Management
+      </p>
+    </div>
+
+    <div class="card accent-green">
+      <span class="step-pill" data-th="ระยะที่ 3 • วันนำเสนอผลงาน" data-en="Phase 3 • Presentation Day">ระยะที่ 3 • วันนำเสนอผลงาน</span>
+      <h3 data-th="การแข่งขันและมอบทุนการศึกษา" data-en="Final Pitching & Scholarship Awards">
+        การแข่งขันและมอบทุนการศึกษา
+      </h3>
+      <p data-th="นำเสนอผลงาน 10 นาที + ถาม-ตอบ 5 นาที ต่อหน้าคณะกรรมการผู้บริหารโรงงาน Delta คัดเลือก 3 ทีมชนะเลิศรับทุนการศึกษาชั้นปีที่ 4 (พร้อมสัญญาปฏิบัติงาน 2 ปี)"
+         data-en="10-min pitch + 5-min Q&A judged by Delta Plant Managers. Top 3 winning teams receive senior-year scholarships (with a 2-year employment commitment).">
+        นำเสนอผลงาน 10 นาที + ถาม-ตอบ 5 นาที ต่อหน้าคณะกรรมการผู้บริหารโรงงาน Delta คัดเลือก 3 ทีมชนะเลิศรับทุนการศึกษาชั้นปีที่ 4 (พร้อมสัญญาปฏิบัติงาน 2 ปี)
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: UNIVERSITY PARTNER RESERVATION -->
+  <h2 class="sec-title" data-th="2. สำรองช่วงเวลาจัดอบรมสำหรับมหาวิทยาลัยพันธมิตร" data-en="2. Reserve Training Dates for University Partners">
+    2. สำรองช่วงเวลาจัดอบรมสำหรับมหาวิทยาลัยพันธมิตร
+  </h2>
+
+  <div class="card">
+    <p style="margin-bottom: 14px; font-weight: 500;"
+       data-th="📌 ขั้นตอนที่ 1: เลือกช่วงวันที่สะดวกสำหรับการจัดอบรม 3 วัน (วันนำเสนอผลงานจะจัดขึ้นประมาณ 2 สัปดาห์หลังจบการอบรม)"
+       data-en="📌 Step 1: Select an available 3-day training window below (Final Presentation Day takes place ~2 weeks after training).">
+      📌 ขั้นตอนที่ 1: เลือกช่วงวันที่สะดวกสำหรับการจัดอบรม 3 วัน (วันนำเสนอผลงานจะจัดขึ้นประมาณ 2 สัปดาห์หลังจบการอบรม)
+    </p>
+
+    <!-- EDITABLE DATE SLOTS -->
+    <div class="slot-grid" id="slotGrid"></div>
+
+    <p style="margin: 18px 0 12px; font-weight: 500;"
+       data-th="📌 ขั้นตอนที่ 2: กรอกข้อมูลผู้ประสานงานภาควิชา / คณะ เพื่อยืนยันการจองเบื้องต้น"
+       data-en="📌 Step 2: Enter Faculty / Department coordinator details to request reservation">
+      📌 ขั้นตอนที่ 2: กรอกข้อมูลผู้ประสานงานภาควิชา / คณะ เพื่อยืนยันการจองเบื้องต้น
+    </p>
+
+    <form id="bookingForm" onsubmit="handleBooking(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label data-th="ช่วงวันที่เลือก *" data-en="Selected Training Window *">ช่วงวันที่เลือก *</label>
+          <input type="text" id="selectedDateInput" readonly required
+                 placeholder="กรุณาคลิกเลือกช่วงวันที่ด้านบน / Click a slot above" />
+        </div>
+        <div class="form-group">
+          <label data-th="ชื่อมหาวิทยาลัย *" data-en="University Name *">ชื่อมหาวิทยาลัย *</label>
+          <input type="text" id="uniName" required placeholder="เช่น มหาวิทยาลัยเทคโนโลยีพระจอมเกล้า..." />
+        </div>
+        <div class="form-group">
+          <label data-th="คณะ / ภาควิชา *" data-en="Faculty / Department *">คณะ / ภาควิชา *</label>
+          <input type="text" id="deptName" required placeholder="เช่น วิศวกรรมไฟฟ้า / วิศวกรรมเมคคาทรอนิกส์" />
+        </div>
+        <div class="form-group">
+          <label data-th="ชื่อ-นามสกุล อาจารย์ผู้ประสานงาน *" data-en="Coordinator Name (Prof. / Dr.) *">ชื่อ-นามสกุล อาจารย์ผู้ประสานงาน *</label>
+          <input type="text" id="profName" required placeholder="อ. / ผศ.ดร. ..." />
+        </div>
+        <div class="form-group">
+          <label data-th="อีเมลติดต่อ *" data-en="Contact Email *">อีเมลติดต่อ *</label>
+          <input type="email" id="profEmail" required placeholder="name@university.ac.th" />
+        </div>
+        <div class="form-group">
+          <label data-th="เบอร์โทรศัพท์ติดต่อ *" data-en="Phone Number *">เบอร์โทรศัพท์ติดต่อ *</label>
+          <input type="tel" id="profPhone" required placeholder="08X-XXX-XXXX" />
+        </div>
+        <div class="form-group full">
+          <label data-th="จำนวนนักศึกษาที่คาดว่าจะเข้าร่วม / หมายเหตุเพิ่มเติม (เช่น ห้องปฏิบัติการที่เตรียมไว้)"
+                 data-en="Expected Student Count / Additional Notes (e.g., Lab facilities)">
+            จำนวนนักศึกษาที่คาดว่าจะเข้าร่วม / หมายเหตุเพิ่มเติม (เช่น ห้องปฏิบัติการที่เตรียมไว้)
+          </label>
+          <textarea id="notes" rows="2" placeholder="ระบุจำนวนนักศึกษาชั้นปีที่ 3-4 โดยประมาณ (แนะนำ 30–45 คน)..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit"
+              data-th="ส่งคำขอสำรองวันจัดอบรม (Send Reservation Request)"
+              data-en="Submit Training Date Reservation">
+        ส่งคำขอสำรองวันจัดอบรม (Send Reservation Request)
+      </button>
+    </form>
+
+    <div class="success-box" id="successBox"></div>
+  </div>
+
+  <div class="footer-bar"></div>
+</div>
+
+<script>
+  // =========================================================================
+  // EASY EDIT SECTION: UPDATE AVAILABLE TRAINING DATES HERE
+  // status: 'open' (available) or 'booked' (unavailable)
+  // =========================================================================
+  const TRAINING_SLOTS = [
+    {
+      id: 'slot1',
+      dateTH: '24 – 26 สิงหาคม 2569',
+      dateEN: '24 – 26 August 2026',
+      noteTH: 'รอบที่ 1 • เปิดรับจอง',
+      noteEN: 'Batch 1 • Available',
+      status: 'open'
+    },
+    {
+      id: 'slot2',
+      dateTH: '2 – 4 กันยายน 2569',
+      dateEN: '2 – 4 September 2026',
+      noteTH: 'รอบที่ 2 • จองแล้ว (Reserved)',
+      noteEN: 'Batch 2 • Reserved',
+      status: 'booked'
+    },
+    {
+      id: 'slot3',
+      dateTH: '28, 30 ก.ย. และ 1 ต.ค. 2569',
+      dateEN: '28, 30 Sep & 1 Oct 2026',
+      noteTH: 'รอบที่ 3 • เปิดรับจอง',
+      noteEN: 'Batch 3 • Available',
+      status: 'open'
+    },
+    {
+      id: 'slot4',
+      dateTH: '2 – 4 พฤศจิกายน 2569',
+      dateEN: '2 – 4 November 2026',
+      noteTH: 'รอบปิดภาคเรียน • เปิดรับจอง',
+      noteEN: 'Semester Break • Available',
+      status: 'open'
+    }
+  ];
+
+  // Delta Team Email to receive booking notifications
+  const DELTA_CONTACT_EMAIL = 'Talentecosystem@deltaww.com';
+
+  let currentLang = 'th';
+  let selectedSlotId = null;
+
+  function renderSlots() {
+    const grid = document.getElementById('slotGrid');
+    grid.innerHTML = TRAINING_SLOTS.map(slot => {
+      const isBooked = slot.status === 'booked';
+      const isSelected = slot.id === selectedSlotId;
+      const badgeText = isBooked
+        ? (currentLang === 'th' ? 'เต็มแล้ว / Reserved' : 'Reserved')
+        : (currentLang === 'th' ? 'ว่าง / Available' : 'Available');
+      const dateText = currentLang === 'th' ? slot.dateTH : slot.dateEN;
+      const noteText = currentLang === 'th' ? slot.noteTH : slot.noteEN;
+
+      return `
+        <div class="slot-card ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}"
+             onclick="${isBooked ? '' : `selectSlot('${slot.id}')`}">
+          <span class="slot-status ${isBooked ? 'status-booked' : 'status-open'}">${badgeText}</span>
+          <div class="slot-date">${dateText}</div>
+          <div class="slot-note">${noteText}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectSlot(id) {
+    selectedSlotId = id;
+    const slot = TRAINING_SLOTS.find(s => s.id === id);
+    document.getElementById('selectedDateInput').value = currentLang === 'th' ? slot.dateTH : slot.dateEN;
+    renderSlots();
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    document.querySelectorAll('[data-th]').forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+
+    if (selectedSlotId) {
+      const slot = TRAINING_SLOTS.find(s => s.id === selectedSlotId);
+      document.getElementById('selectedDateInput').value = lang === 'th' ? slot.dateTH : slot.dateEN;
+    }
+    renderSlots();
+  }
+
+  function handleBooking(e) {
+    e.preventDefault();
+    const date = document.getElementById('selectedDateInput').value;
+    if (!date) {
+      alert(currentLang === 'th' ? 'กรุณาคลิกเลือกช่วงวันที่จัดอบรมด้านบนก่อนส่งข้อมูลค่ะ' : 'Please select a training date slot above first.');
+      return;
+    }
+    const uni = document.getElementById('uniName').value;
+    const dept = document.getElementById('deptName').value;
+    const prof = document.getElementById('profName').value;
+    const email = document.getElementById('profEmail').value;
+    const phone = document.getElementById('profPhone').value;
+    const notes = document.getElementById('notes').value;
+
+    const subject = encodeURIComponent(`[Delta Academy 2026 Reservation] ${uni} - ${date}`);
+    const body = encodeURIComponent(
+      `เรียน ทีมงาน Delta Academy,\n\n` +
+      `มีความประสงค์ขอสำรองวันจัดโครงการฝึกอบรม Delta Academy 2026 ดังรายละเอียดต่อไปนี้:\n` +
+      `- ช่วงวันที่เลือก: ${date}\n` +
+      `- มหาวิทยาลัย: ${uni}\n` +
+      `- คณะ/ภาควิชา: ${dept}\n` +
+      `- อาจารย์ผู้ประสานงาน: ${prof}\n` +
+      `- อีเมล: ${email}\n` +
+      `- เบอร์โทรศัพท์: ${phone}\n` +
+      `- หมายเหตุ/จำนวนนักศึกษา: ${notes || '-'}\n\n` +
+      `ขอแสดงความนับถือ,\n${prof}`
+    );
+
+    const box = document.getElementById('successBox');
+    box.style.display = 'block';
+    box.innerHTML = currentLang === 'th'
+      ? `<strong>✅ บันทึกข้อมูลเบื้องต้นเรียบร้อยแล้ว!</strong><br>ระบบกำลังเปิดโปรแกรมอีเมลเพื่อส่งคำขอไปยัง <b>${DELTA_CONTACT_EMAIL}</b> หรือคลิก <a href="mailto:${DELTA_CONTACT_EMAIL}?subject=${subject}&body=${body}" style="color:#0087DC;font-weight:700;">ที่นี่เพื่อส่งอีเมลยืนยันทันที</a>`
+      : `<strong>✅ Reservation Details Prepared!</strong><br>Opening your email client to send the request to <b>${DELTA_CONTACT_EMAIL}</b>, or click <a href="mailto:${DELTA_CONTACT_EMAIL}?subject=${subject}&body=${body}" style="color:#0087DC;font-weight:700;">here to send immediately</a>.`;
+
+    window.location.href = `mailto:${DELTA_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  }
+
+  renderSlots();
+</script>
+</body>
+</html>
